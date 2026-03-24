@@ -1,103 +1,123 @@
 """
-LLM客户端封装
-统一使用OpenAI格式调用
+LLM Client - Grok via xAI (OpenAI-compatible)
+Automatically injects today's date into every system message so the model
+never defaults to stale training-data dates.
 """
 
 import json
 import re
-from typing import Optional, Dict, Any, List
+from datetime import datetime, timezone
+from typing import Optional, Dict, Any, List, Iterator
 from openai import OpenAI
 
 from ..config import Config
 
 
+def _date_prefix() -> str:
+    """Returns a date/time string injected into every system prompt."""
+    now = datetime.now()
+    utc = datetime.now(timezone.utc)
+    return (
+        f"[SYSTEM CONTEXT — IMMUTABLE]\n"
+        f"Current date: {now.strftime('%A, %d %B %Y')}\n"
+        f"Current UTC time: {utc.strftime('%H:%M UTC')}\n"
+        f"You have access to real-time data provided below. "
+        f"Do NOT rely on training data for current events, prices, or dates. "
+        f"The year is {now.year}.\n"
+        f"[END SYSTEM CONTEXT]\n\n"
+    )
+
+
+def _inject_date(messages: List[Dict[str, str]]) -> List[Dict[str, str]]:
+    """
+    Prepend the date prefix to the first system message found.
+    If no system message exists, insert one at position 0.
+    Returns a new list — does not mutate the original.
+    """
+    msgs = list(messages)
+    prefix = _date_prefix()
+    for i, m in enumerate(msgs):
+        if m.get("role") == "system":
+            msgs[i] = {**m, "content": prefix + m["content"]}
+            return msgs
+    # No system message — prepend one
+    msgs.insert(0, {"role": "system", "content": prefix})
+    return msgs
+
+
 class LLMClient:
-    """LLM客户端"""
-    
     def __init__(
         self,
         api_key: Optional[str] = None,
         base_url: Optional[str] = None,
-        model: Optional[str] = None
+        model: Optional[str] = None,
     ):
         self.api_key = api_key or Config.LLM_API_KEY
         self.base_url = base_url or Config.LLM_BASE_URL
         self.model = model or Config.LLM_MODEL_NAME
-        
+
         if not self.api_key:
-            raise ValueError("LLM_API_KEY 未配置")
-        
-        self.client = OpenAI(
-            api_key=self.api_key,
-            base_url=self.base_url
-        )
-    
+            raise ValueError("LLM_API_KEY is not configured")
+
+        self.client = OpenAI(api_key=self.api_key, base_url=self.base_url)
+
     def chat(
         self,
         messages: List[Dict[str, str]],
         temperature: float = 0.7,
         max_tokens: int = 4096,
-        response_format: Optional[Dict] = None
+        response_format: Optional[Dict] = None,
     ) -> str:
-        """
-        发送聊天请求
-        
-        Args:
-            messages: 消息列表
-            temperature: 温度参数
-            max_tokens: 最大token数
-            response_format: 响应格式（如JSON模式）
-            
-        Returns:
-            模型响应文本
-        """
-        kwargs = {
+        messages = _inject_date(messages)
+        kwargs: Dict[str, Any] = {
             "model": self.model,
             "messages": messages,
             "temperature": temperature,
             "max_tokens": max_tokens,
         }
-        
         if response_format:
             kwargs["response_format"] = response_format
-        
+
         response = self.client.chat.completions.create(**kwargs)
         content = response.choices[0].message.content
-        # 部分模型（如MiniMax M2.5）会在content中包含<think>思考内容，需要移除
-        content = re.sub(r'<think>[\s\S]*?</think>', '', content).strip()
+        content = re.sub(r"<think>[\s\S]*?</think>", "", content).strip()
         return content
-    
+
     def chat_json(
         self,
         messages: List[Dict[str, str]],
         temperature: float = 0.3,
-        max_tokens: int = 4096
+        max_tokens: int = 4096,
     ) -> Dict[str, Any]:
-        """
-        发送聊天请求并返回JSON
-        
-        Args:
-            messages: 消息列表
-            temperature: 温度参数
-            max_tokens: 最大token数
-            
-        Returns:
-            解析后的JSON对象
-        """
         response = self.chat(
             messages=messages,
             temperature=temperature,
             max_tokens=max_tokens,
-            response_format={"type": "json_object"}
+            response_format={"type": "json_object"},
         )
-        # 清理markdown代码块标记
-        cleaned_response = response.strip()
-        cleaned_response = re.sub(r'^```(?:json)?\s*\n?', '', cleaned_response, flags=re.IGNORECASE)
-        cleaned_response = re.sub(r'\n?```\s*$', '', cleaned_response)
-        cleaned_response = cleaned_response.strip()
-
+        cleaned = response.strip()
+        cleaned = re.sub(r"^```(?:json)?\s*\n?", "", cleaned, flags=re.IGNORECASE)
+        cleaned = re.sub(r"\n?```\s*$", "", cleaned).strip()
         try:
-            return json.loads(cleaned_response)
+            return json.loads(cleaned)
         except json.JSONDecodeError:
-            raise ValueError(f"LLM返回的JSON格式无效: {cleaned_response}")
+            raise ValueError(f"LLM returned invalid JSON: {cleaned[:200]}")
 
+    def stream_chat(
+        self,
+        messages: List[Dict[str, str]],
+        temperature: float = 0.7,
+        max_tokens: int = 2048,
+    ) -> Iterator[str]:
+        messages = _inject_date(messages)
+        stream = self.client.chat.completions.create(
+            model=self.model,
+            messages=messages,
+            temperature=temperature,
+            max_tokens=max_tokens,
+            stream=True,
+        )
+        for chunk in stream:
+            delta = chunk.choices[0].delta.content
+            if delta:
+                yield delta

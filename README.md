@@ -1,203 +1,334 @@
-<div align="center">
+# GeoSim — Geopolitical Intelligence System
 
-<img src="./static/image/MiroFish_logo_compressed.jpeg" alt="MiroFish Logo" width="75%"/>
+A real-time geopolitical simulation and prediction platform powered by a 1,000-agent AI swarm, live global data ingestion, and Grok AI synthesis. Features a 3D interactive globe, stock market prediction with manipulation detection, and multi-horizon world event forecasting.
 
-<a href="https://trendshift.io/repositories/16144" target="_blank"><img src="https://trendshift.io/api/badge/repositories/16144" alt="666ghj%2FMiroFish | Trendshift" style="width: 250px; height: 55px;" width="250" height="55"/></a>
+---
 
-简洁通用的群体智能引擎，预测万物
-</br>
-<em>A Simple and Universal Swarm Intelligence Engine, Predicting Anything</em>
+## What It Does
 
-<a href="https://www.shanda.com/" target="_blank"><img src="./static/image/shanda_logo.png" alt="666ghj%2MiroFish | Shanda" height="40"/></a>
+GeoSim continuously ingests real-world data from dozens of sources, runs it through a swarm of 1,000 AI agents with distinct factions, personalities, and hidden agendas, then uses Grok AI to synthesise predictions about world events and stock market movements.
 
-[![GitHub Stars](https://img.shields.io/github/stars/666ghj/MiroFish?style=flat-square&color=DAA520)](https://github.com/666ghj/MiroFish/stargazers)
-[![GitHub Watchers](https://img.shields.io/github/watchers/666ghj/MiroFish?style=flat-square)](https://github.com/666ghj/MiroFish/watchers)
-[![GitHub Forks](https://img.shields.io/github/forks/666ghj/MiroFish?style=flat-square)](https://github.com/666ghj/MiroFish/network)
-[![Docker](https://img.shields.io/badge/Docker-Build-2496ED?style=flat-square&logo=docker&logoColor=white)](https://hub.docker.com/)
-[![Ask DeepWiki](https://deepwiki.com/badge.svg)](https://deepwiki.com/666ghj/MiroFish)
+**World Event Predictions** — 1 week, 1 month, 1 year, 5 years, and 10 years out, with probability scores and rationale grounded in live data.
 
-[![Discord](https://img.shields.io/badge/Discord-Join-5865F2?style=flat-square&logo=discord&logoColor=white)](http://discord.gg/ePf5aPaHnA)
-[![X](https://img.shields.io/badge/X-Follow-000000?style=flat-square&logo=x&logoColor=white)](https://x.com/mirofish_ai)
-[![Instagram](https://img.shields.io/badge/Instagram-Follow-E4405F?style=flat-square&logo=instagram&logoColor=white)](https://www.instagram.com/mirofish_ai/)
+**Stock Market Predictions** — Top buy picks updated each session, with entry zones, targets, stop-losses, manipulation detection flags, and a mechanical 500-agent confidence vote.
 
-[English](./README-EN.md) | [中文文档](./README.md)
+**Live Globe** — 3D rotating Earth (NASA Blue Marble textures, real day/night based on your system clock) with colour-coded overlays for conflict intensity, economic sentiment, and geopolitical hotspots per country.
 
-</div>
+**Swarm Debates** — Watch 500 geopolitical agents argue in real-time, each with a faction (Western Alliance, Eurasian Bloc, Financial Oligarchy, etc.), a personality (ruthless, paranoid, pragmatic), and a hidden agenda.
 
-## ⚡ 项目概述
+---
 
-**MiroFish** 是一款基于多智能体技术的新一代 AI 预测引擎。通过提取现实世界的种子信息（如突发新闻、政策草案、金融信号），自动构建出高保真的平行数字世界。在此空间内，成千上万个具备独立人格、长期记忆与行为逻辑的智能体进行自由交互与社会演化。你可透过「上帝视角」动态注入变量，精准推演未来走向——**让未来在数字沙盘中预演，助决策在百战模拟后胜出**。
+## System Requirements
 
-> 你只需：上传种子材料（数据分析报告或者有趣的小说故事），并用自然语言描述预测需求</br>
-> MiroFish 将返回：一份详尽的预测报告，以及一个可深度交互的高保真数字世界
+- Windows 10/11 (the `start.bat` launcher is Windows-native; backend runs on any OS with minor changes)
+- Python 3.11 or 3.12
+- Node.js 18 or later
+- ~1.5 GB free disk space (mainly for PyTorch CPU + RoBERTa model weights, downloaded once)
+- Internet connection (for live data feeds and Grok API)
 
-### 我们的愿景
+---
 
-MiroFish 致力于打造映射现实的群体智能镜像，通过捕捉个体互动引发的群体涌现，突破传统预测的局限：
+## Quick Start
 
-- **于宏观**：我们是决策者的预演实验室，让政策与公关在零风险中试错
-- **于微观**：我们是个人用户的创意沙盘，无论是推演小说结局还是探索脑洞，皆可有趣、好玩、触手可及
+### Step 1 — Get a Grok API Key
 
-从严肃预测到趣味仿真，我们让每一个如果都能看见结果，让预测万物成为可能。
+1. Go to [console.x.ai](https://console.x.ai)
+2. Sign in with your X (Twitter) account
+3. Create an API key
+4. Copy it — you'll need it in the next step
 
-## 🌐 在线体验
+### Step 2 — Set Your API Key
 
-欢迎访问在线 Demo 演示环境，体验我们为你准备的一次关于热点舆情事件的推演预测：[mirofish-live-demo](https://666ghj.github.io/mirofish-demo/)
+The project does **not** include a `.env` file — it only includes `.env.example` as a safe template. `setup.bat` automatically creates `.env` from the example, but you must add your own key.
 
-## 📸 系统截图
+Open `.env` in any text editor (Notepad is fine) and replace the placeholder:
 
-<div align="center">
-<table>
-<tr>
-<td><img src="./static/image/Screenshot/运行截图1.png" alt="截图1" width="100%"/></td>
-<td><img src="./static/image/Screenshot/运行截图2.png" alt="截图2" width="100%"/></td>
-</tr>
-<tr>
-<td><img src="./static/image/Screenshot/运行截图3.png" alt="截图3" width="100%"/></td>
-<td><img src="./static/image/Screenshot/运行截图4.png" alt="截图4" width="100%"/></td>
-</tr>
-<tr>
-<td><img src="./static/image/Screenshot/运行截图5.png" alt="截图5" width="100%"/></td>
-<td><img src="./static/image/Screenshot/运行截图6.png" alt="截图6" width="100%"/></td>
-</tr>
-</table>
-</div>
-
-## 🎬 演示视频
-
-### 1. 武汉大学舆情推演预测 + MiroFish项目讲解
-
-<div align="center">
-<a href="https://www.bilibili.com/video/BV1VYBsBHEMY/" target="_blank"><img src="./static/image/武大模拟演示封面.png" alt="MiroFish Demo Video" width="75%"/></a>
-
-点击图片查看使用微舆BettaFish生成的《武大舆情报告》进行预测的完整演示视频
-</div>
-
-### 2. 《红楼梦》失传结局推演预测
-
-<div align="center">
-<a href="https://www.bilibili.com/video/BV1cPk3BBExq" target="_blank"><img src="./static/image/红楼梦模拟推演封面.jpg" alt="MiroFish Demo Video" width="75%"/></a>
-
-点击图片查看基于《红楼梦》前80回数十万字，MiroFish深度预测失传结局
-</div>
-
-> **金融方向推演预测**、**时政要闻推演预测**等示例陆续更新中...
-
-## 🔄 工作流程
-
-1. **图谱构建**：现实种子提取 & 个体与群体记忆注入 & GraphRAG构建
-2. **环境搭建**：实体关系抽取 & 人设生成 & 环境配置Agent注入仿真参数
-3. **开始模拟**：双平台并行模拟 & 自动解析预测需求 & 动态更新时序记忆
-4. **报告生成**：ReportAgent拥有丰富的工具集与模拟后环境进行深度交互
-5. **深度互动**：与模拟世界中的任意一位进行对话 & 与ReportAgent进行对话
-
-## 🚀 快速开始
-
-### 一、源码部署（推荐）
-
-#### 前置要求
-
-| 工具 | 版本要求 | 说明 | 安装检查 |
-|------|---------|------|---------|
-| **Node.js** | 18+ | 前端运行环境，包含 npm | `node -v` |
-| **Python** | ≥3.11, ≤3.12 | 后端运行环境 | `python --version` |
-| **uv** | 最新版 | Python 包管理器 | `uv --version` |
-
-#### 1. 配置环境变量
-
-```bash
-# 复制示例配置文件
-cp .env.example .env
-
-# 编辑 .env 文件，填入必要的 API 密钥
+```
+LLM_API_KEY=your-grok-api-key-here
 ```
 
-**必需的环境变量：**
+Change it to your real key:
+
+```
+LLM_API_KEY=xai-xxxxxxxxxxxxxxxxxxxxxxxxxxxx
+```
+
+> **Security note:** `.env` is listed in `.gitignore` and will never be committed to GitHub. Never paste a real API key into `.env.example`, `README.md`, or any other file that gets committed.
+
+The `.env` file also contains these settings you can tune:
 
 ```env
-# LLM API配置（支持 OpenAI SDK 格式的任意 LLM API）
-# 推荐使用阿里百炼平台qwen-plus模型：https://bailian.console.aliyun.com/
-# 注意消耗较大，可先进行小于40轮的模拟尝试
-LLM_API_KEY=your_api_key
-LLM_BASE_URL=https://dashscope.aliyuncs.com/compatible-mode/v1
-LLM_MODEL_NAME=qwen-plus
-
-# Zep Cloud 配置
-# 每月免费额度即可支撑简单使用：https://app.getzep.com/
-ZEP_API_KEY=your_zep_api_key
+LLM_MODEL_NAME=grok-4              # or grok-3, grok-2-1212 etc.
+FLASK_PORT=5001                     # backend port
+SWARM_AGENT_COUNT=1000             # total agents (500 geo + 500 market)
+SIMULATION_INTERVAL_SECONDS=60    # how often debates run
+INGESTION_INTERVAL_SECONDS=300    # how often data is fetched (every 5 min)
 ```
 
-#### 2. 安装依赖
+> **Cost tip:** To reduce API spend, set `SIMULATION_INTERVAL_SECONDS=1800` (30 min) and the system runs just as accurately for ~$3-5/day instead of ~$50/day. See the [API Cost](#api-cost) section below.
 
-```bash
-# 一键安装所有依赖（根目录 + 前端 + 后端）
-npm run setup:all
+### Step 3 — Run the Setup Script (one time only)
+
+Open a Command Prompt (`cmd.exe`) — **not PowerShell** — navigate to the project folder and run:
+
+```cmd
+cd G:\Mirofish
+setup.bat
 ```
 
-或者分步安装：
+This will:
+- Create a Python virtual environment called `fish`
+- Install all Python dependencies (Flask, Grok SDK, RoBERTa/PyTorch, yFinance, etc.)
+- Install all Node.js frontend dependencies (Vue 3, Three.js, Vite)
 
-```bash
-# 安装 Node 依赖（根目录 + 前端）
-npm run setup
+The first time you run this it will download the RoBERTa sentiment model (~300 MB) from HuggingFace. This only happens once and is cached automatically.
 
-# 安装 Python 依赖（后端，自动创建虚拟环境）
-npm run setup:backend
+### Step 4 — Launch
+
+Double-click `start.bat` in the project folder (or run it from `cmd.exe`):
+
+```cmd
+G:\Mirofish\start.bat
 ```
 
-#### 3. 启动服务
+This opens two windows:
+- **GeoSim Backend** — Python/Flask server on `http://localhost:5001`
+- **GeoSim Frontend** — Vite dev server on `http://localhost:3000`
 
-```bash
-# 同时启动前后端（在项目根目录执行）
-npm run dev
+Open your browser and go to: **http://localhost:3000**
+
+---
+
+## First Run Behaviour
+
+The system boots in stages:
+
+| Time after start | What happens |
+|---|---|
+| 0–5s | Both servers start, globe loads with NASA textures |
+| 5–30s | RoBERTa sentiment model loads in background |
+| ~30s | First data ingestion cycle begins (RSS, market, FRED, SEC) |
+| ~60s | First geo debate round runs |
+| ~2 min | Stock OHLCV data downloaded for 118 tickers |
+| ~5 min | First predictions generated |
+| ~10 min | Stock picks with full ensemble analysis appear |
+
+The globe overlays (conflict heatmap, sentiment map) and ticker strip populate as data flows in. The **Swarm**, **Predict**, **Stocks**, and **Oracle** panels in the top-right nav all update automatically.
+
+---
+
+## The Interface
+
+### Globe (main view)
+- **Drag** to rotate
+- **Scroll** to zoom in/out
+- **Layer buttons** (top-right of globe): switch between Sentiment, Conflict, and Economy overlays
+- **Colour coding**: green spikes = positive sentiment, red = conflict/negative, orange rings = prediction hotspots
+- **Trends ribbon** (top-left): top trending topics weighted by source credibility and recency
+
+### Top Nav Panels
+
+| Button | What it shows |
+|---|---|
+| **Swarm** | Live faction debates — transcripts, faction stances, round counter |
+| **Predict** | World event predictions across 5 time horizons with probability bars |
+| **Stocks** | AI stock picks with entry/target/stop, manipulation alerts, sparklines |
+| **Oracle** | Ask the AI anything — streams a response using all current live data |
+
+### Bottom Ticker
+Scrolling live feed of market prices and 24h crypto changes.
+
+### Night Mode
+Toggle the moon icon (top-right) to switch to a darker UI. The globe automatically uses the NASA Black Marble (city lights) texture at night and the Blue Marble (day) texture during daylight hours.
+
+---
+
+## Data Sources
+
+### Free, no API keys required
+
+| Source | Data |
+|---|---|
+| BBC, Reuters, NYT, Al Jazeera, Defense News | World news (politics, conflicts, economics, tech) |
+| Reddit (r/worldnews, r/geopolitics, r/economics) | Social sentiment |
+| Reddit (r/wallstreetbets) | Retail trader sentiment, ticker mentions |
+| yFinance | OHLCV for 118 stocks, ETFs, commodities, FX; VIX |
+| CoinGecko public API | BTC, ETH, SOL, XRP, ADA prices |
+| FRED (Federal Reserve) | Yield curve spread, fed funds rate, jobless claims |
+| SEC EDGAR Form 4 RSS | Insider buy/sell filings |
+
+All sources are public and free. No additional API keys are needed beyond Grok.
+
+---
+
+## The AI Swarm
+
+### 500 Geopolitical Agents
+Each agent has a **faction** (Western Alliance, Eurasian Bloc, Global South, Corporate Elite, Intelligence Community, Financial Oligarchy, Far-Right Nationalist, and more), a **personality** (ruthless, paranoid, pragmatic, idealistic, etc.), and a **hidden goal** (destabilize financial markets, trigger regime change, preserve current world order, etc.).
+
+Agents debate in groups every cycle, with topic selection driven by the highest-scoring news stories (scored by recency × source credibility × sentiment intensity). After each debate, agent beliefs are updated and persist into the next round, creating a genuine evolving consensus rather than stateless random outputs.
+
+### 500 Market Agents
+Specialised for financial analysis — Hedge Fund Wolves, Quant Algos, Retail Army, Short Sellers, Market Makers, Insider Network, and more. Each has a trading personality (momentum, contrarian, value, predatory, etc.), a time horizon (intraday/swing/position), and a hidden agenda (suppress price to accumulate, trigger stop-losses below support, distribute into retail strength, etc.).
+
+The market swarm runs a **mechanical weighted vote** on every ticker candidate before the LLM debate — 500 agents vote based on their bias, the technical score, options flow, OBV trend, and manipulation signals. Their `capital_weight` determines how much influence each agent has. Over time, agents that back correct picks gain influence; agents that back wrong picks lose it.
+
+---
+
+## Stock Prediction Methodology
+
+### Technical Indicators (pure Python, no TA-Lib required)
+RSI (14), EMA (12/26), MACD, Bollinger Bands, ATR, Volume Spike ratio, On-Balance Volume trend, 5/10/63-day momentum, 52-week proximity
+
+### New Data Signals
+- **Options put/call ratio** — PCR < 0.7 = calls dominant (bullish); PCR > 2.0 = extreme fear / short squeeze setup
+- **Earnings calendar** — tickers with earnings within 7 days flagged; oversold + near earnings = high-priority setup
+- **SEC insider trades** — insider buys within 7 days add to composite score; insider sells reduce it
+- **Reddit WSB mentions** — upvote-weighted ticker sentiment from retail crowd
+
+### Manipulation Detection
+| Flag | What it means |
+|---|---|
+| `QUIET_ACCUMULATION` | Low-volatility drift up on above-average volume — big money loading quietly |
+| `SHORT_LADDER_ATTACK` | 4+ consecutive down closes on rising volume — short sellers attacking; potential squeeze |
+| `PUMP_DUMP_REVERSAL` | 10%+ gain + volume spike + now reversing — likely being distributed into retail |
+| `WASH_TRADING_PROXY` | Massive volume but near-zero price movement — artificial activity |
+| `LONG_WICK_CANDLE` | Huge intraday range, close near open — spoofing/fake order pressure |
+
+### 3x Temperature Ensemble
+The final picks are generated three times at temperatures 0.5, 0.72, and 0.9 running concurrently. Only tickers that appear in at least 2 of 3 runs make the final list. Confidence scores are averaged across agreeing runs. This eliminates hallucinated one-off picks.
+
+---
+
+## API Cost
+
+All data ingestion is free. The only cost is Grok API calls.
+
+| Scenario | Daily cost (approx) |
+|---|---|
+| Default config (aggressive, 60s intervals) | ~$40-50/day |
+| Recommended config (30 min intervals) | ~$3-5/day |
+| Light config (2 hour intervals) | ~$0.50-1/day |
+
+**To set the recommended config**, edit `.env`:
+```env
+SIMULATION_INTERVAL_SECONDS=1800
+INGESTION_INTERVAL_SECONDS=900
 ```
 
-**服务地址：**
-- 前端：`http://localhost:3000`
-- 后端 API：`http://localhost:5001`
+The prediction quality is essentially the same at 30-minute intervals because geopolitical situations and market conditions don't change meaningfully faster than that.
 
-**单独启动：**
+---
 
-```bash
-npm run backend   # 仅启动后端
-npm run frontend  # 仅启动前端
+## Project Structure
+
+```
+GeoSim/
+├── .env                          ← API keys and config (edit this)
+├── start.bat                     ← Double-click to launch everything
+├── setup.bat                     ← Run once to install dependencies
+├── fix-npm-path.ps1              ← Run if npm not found in PowerShell
+│
+├── backend/
+│   ├── run.py                    ← Flask entry point
+│   ├── requirements.txt          ← Python dependencies
+│   └── app/
+│       ├── config.py             ← Config class (reads .env)
+│       ├── __init__.py           ← Flask app factory + service startup
+│       ├── api/
+│       │   └── geo.py            ← All REST endpoints
+│       ├── services/geo/
+│       │   ├── ingestion.py      ← Async data fetching (RSS, market, FRED, SEC, WSB)
+│       │   ├── swarm.py          ← 500 geo agents + weighted voting
+│       │   ├── debate_engine.py  ← Topic scoring + debate loop
+│       │   ├── predictor.py      ← Ranked context + geo predictions
+│       │   ├── stock_ingestion.py← OHLCV + technicals + options + earnings
+│       │   ├── stock_swarm.py    ← 500 market agents + mechanical vote
+│       │   ├── stock_predictor.py← 3x ensemble stock picks
+│       │   └── scheduler.py      ← Background loop orchestration
+│       └── utils/
+│           ├── llm_client.py     ← Grok API client (injects today's date)
+│           └── sentiment.py      ← RoBERTa singleton + keyword fallback
+│
+├── frontend/
+│   ├── package.json
+│   └── src/
+│       ├── App.vue               ← Main layout, nav, night mode
+│       ├── api/geo.js            ← All API calls + SSE streaming
+│       └── components/
+│           ├── GlobeView.vue     ← Three.js 3D globe
+│           ├── DebatesPanel.vue  ← Swarm debate viewer
+│           ├── PredictionsPanel.vue ← Multi-horizon predictions
+│           ├── StocksPanel.vue   ← Stock picks + sparklines
+│           ├── QueryPanel.vue    ← Oracle streaming chat
+│           └── MarketTicker.vue  ← Bottom scrolling ticker
+│
+├── fish/                         ← Python virtual environment (created by setup.bat)
+└── frontend/public/
+    ├── earth_day.jpg             ← NASA Blue Marble texture
+    └── earth_night.jpg           ← NASA Black Marble (city lights)
 ```
 
-### 二、Docker 部署
+---
 
-```bash
-# 1. 配置环境变量（同源码部署）
-cp .env.example .env
+## API Endpoints
 
-# 2. 拉取镜像并启动
-docker compose up -d
+The backend exposes these endpoints at `http://localhost:5001`:
+
+| Endpoint | Description |
+|---|---|
+| `GET /api/geo/status` | System health, agent count, ingestion status |
+| `GET /api/geo/globe` | Country sentiment/conflict/economic maps for globe |
+| `GET /api/geo/market` | Market tickers + crypto prices |
+| `GET /api/geo/swarm` | Swarm state, faction breakdown, consensus |
+| `GET /api/geo/debates` | Last 20 debate transcripts |
+| `GET /api/geo/predictions` | Current predictions (all 5 horizons) |
+| `GET /api/geo/predictions/history` | Past prediction log |
+| `GET /api/geo/news` | Raw news feed (filterable by category) |
+| `GET /api/geo/stocks` | Current stock picks + market swarm state |
+| `GET /api/geo/stocks/raw?ticker=AAPL` | Full technical data for one ticker |
+| `GET /api/geo/stocks/debates` | Market swarm debate transcripts |
+| `POST /api/geo/query` | Ask a question (blocking, returns JSON) |
+| `GET /api/geo/query/stream?question=...` | Ask a question (SSE streaming) |
+
+---
+
+## Troubleshooting
+
+**`npm` not found in PowerShell**
+Run `setup.bat` from `cmd.exe` (not PowerShell). Or run `fix-npm-path.ps1` as Administrator once to add Node to your PowerShell path permanently.
+
+**Globe is black / textures not loading**
+Make sure `earth_day.jpg` and `earth_night.jpg` are in `frontend/public/`. See the README section on Earth textures if you need to re-download them.
+
+**No predictions appearing after 10 minutes**
+Check that your `LLM_API_KEY` in `.env` is correct and has credits. Check the backend window for error messages.
+
+**`ModuleNotFoundError`**
+Run `setup.bat` again. If it fails, open `cmd.exe` and run:
+```cmd
+G:\Mirofish\fish\Scripts\pip.exe install -r G:\Mirofish\backend\requirements.txt
 ```
 
-默认会读取根目录下的 `.env`，并映射端口 `3000（前端）/5001（后端）`
+**RoBERTa model download is slow**
+The 300MB model downloads once from HuggingFace on first startup. This is normal. Subsequent starts load from cache instantly. If you want to skip it entirely, the system automatically falls back to keyword-based sentiment scoring.
 
-> 在 `docker-compose.yml` 中已通过注释提供加速镜像地址，可按需替换
+**High API costs**
+Increase the intervals in `.env` — `SIMULATION_INTERVAL_SECONDS=1800` drops cost by ~90% with minimal accuracy impact.
 
-## 📬 更多交流
+---
 
-<div align="center">
-<img src="./static/image/QQ群.png" alt="QQ交流群" width="60%"/>
-</div>
+## Earth Textures
 
-&nbsp;
+The globe uses NASA public domain imagery:
 
-MiroFish团队长期招募全职/实习，如果你对多Agent应用感兴趣，欢迎投递简历至：**mirofish@shanda.com**
+- **Day**: Blue Marble Next Generation — `https://eoimages.gsfc.nasa.gov/images/imagerecords/74000/74117/world.200408.3x5400x2700.jpg`
+- **Night**: Black Marble (city lights) — `https://eoimages.gsfc.nasa.gov/images/imagerecords/144000/144898/BlackMarble_2016_01deg.jpg`
 
-## 📄 致谢
+Download both, rename to `earth_day.jpg` and `earth_night.jpg`, and place in `frontend/public/`.
 
-**MiroFish 得到了盛大集团的战略支持和孵化！**
+---
 
-MiroFish 的仿真引擎由 **[OASIS](https://github.com/camel-ai/oasis)** 驱动，我们衷心感谢 CAMEL-AI 团队的开源贡献！
+## Disclaimer
 
-## 📈 项目统计
-
-<a href="https://www.star-history.com/#666ghj/MiroFish&type=date&legend=top-left">
- <picture>
-   <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/svg?repos=666ghj/MiroFish&type=date&theme=dark&legend=top-left" />
-   <source media="(prefers-color-scheme: light)" srcset="https://api.star-history.com/svg?repos=666ghj/MiroFish&type=date&legend=top-left" />
-   <img alt="Star History Chart" src="https://api.star-history.com/svg?repos=666ghj/MiroFish&type=date&legend=top-left" />
- </picture>
-</a>
+This system is for educational and research purposes only. Stock picks, probability estimates, and geopolitical predictions are AI-generated outputs based on pattern recognition and should not be treated as financial, investment, or intelligence advice. Always do your own research before making any financial decisions.

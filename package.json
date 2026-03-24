@@ -1,13 +1,12 @@
 {
-  "name": "mirofish",
-  "version": "0.1.0",
-  "description": "MiroFish - 简洁通用的群体智能引擎，预测万物",
+  "name": "geosim",
+  "version": "1.0.0",
+  "description": "GeoSim - Geopolitical Real-World Simulator with AI Swarm Intelligence",
   "scripts": {
     "setup": "npm install && cd frontend && npm install",
-    "setup:backend": "cd backend && uv sync",
-    "setup:all": "npm run setup && npm run setup:backend",
     "dev": "concurrently --kill-others -n \"backend,frontend\" -c \"green,cyan\" \"npm run backend\" \"npm run frontend\"",
-    "backend": "cd backend && uv run python run.py",
+    "backend": "cd backend && ..\\fish\\Scripts\\python.exe run.py",
+    "backend:sys": "cd backend && python run.py",
     "frontend": "cd frontend && npm run dev",
     "build": "cd frontend && npm run build"
   },

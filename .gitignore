@@ -2,13 +2,27 @@
 .DS_Store
 Thumbs.db
 
-# 环境变量（保护敏感信息）
+# Windows reserved device name (appears as a file in some tools)
+nul
+
+# ── NEVER commit these ──────────────────────────────────────
+# .env contains your real API key — keep it local only
 .env
 .env.local
 .env.*.local
 .env.development
 .env.test
 .env.production
+
+# Python virtual environment (created by setup.bat)
+fish/
+
+# Large data files / prediction logs
+backend/data/
+worldimages/
+
+# Frontend build output
+frontend/dist/
 
 # Python
 __pycache__/
