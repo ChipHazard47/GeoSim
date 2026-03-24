@@ -332,3 +332,7 @@ Download both, rename to `earth_day.jpg` and `earth_night.jpg`, and place in `fr
 ## Disclaimer
 
 This system is for educational and research purposes only. Stock picks, probability estimates, and geopolitical predictions are AI-generated outputs based on pattern recognition and should not be treated as financial, investment, or intelligence advice. Always do your own research before making any financial decisions.
+
+If you’ve enjoyed this project or found it helpful, consider supporting me with a small donation — think of it as buying me a coffee for just $3. ☕️
+https://www.patreon.com/posts/153860467
+Your support helps keep this work going and is always deeply appreciated!
